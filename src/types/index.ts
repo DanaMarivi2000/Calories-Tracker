@@ -27,4 +27,5 @@ export type Totals={
 
 export type ActivityActions={type:"save-activity", payload:{newActivity: ActivityType}} |
 {type:"set-activity", payload:{id:ActivityType["id"]}} |
-{type:"delete-activity", payload:{id:ActivityType["id"]}}
+{type:"delete-activity", payload:{id:ActivityType["id"]}} |
+{type:"clear-app"}
