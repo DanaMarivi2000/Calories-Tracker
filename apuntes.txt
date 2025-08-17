@@ -1,0 +1,7 @@
+useReducer es un hook de react que te permite agregar un reducer a tu componeente 
+Cuando trabajas con useReducer
+state es el valor del estado cuya lógica se maneja dentro del reducer
+initial state es el valor inicial con el que es creado el reducer
+actions son las funciones que manejan toda la lógica para modificar el state
+payload es la información que modifica tu state
+dispatch es la funcion que manda a llamar la acción con el payload
