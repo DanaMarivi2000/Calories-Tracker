@@ -3,15 +3,20 @@ import type { Dispatch } from "react"
 import { categories} from "../db"
 import type {ActivityType, ActivityActions, ActivityState} from "../types/index"
 import {v4 as uuidv4} from 'uuid'
-
-type DispatchProps={
-dispatch:Dispatch<ActivityActions>,
-state:ActivityState,
-}
+import { useCalories } from "../helpers/useCalories"
 
 
-const Form = ({dispatch, state}: DispatchProps) => {
+// type DispatchProps={
+// dispatch:Dispatch<ActivityActions>,
+// state:ActivityState,
+// }
 
+
+
+const Form = () => {
+  
+
+  const {state, dispatch}=useCalories()
 
   const initial: ActivityType={
     id:uuidv4(),

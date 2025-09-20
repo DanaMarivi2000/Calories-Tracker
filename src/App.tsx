@@ -1,14 +1,15 @@
 import ActivityList from "./components/ActivityList"
 import Form from "./components/Form"
 import TotalsCalories from "./components/TotalsCalories"
-import { activityReducer, initialState } from "./reducers/activity-reducer"
-import { useReducer, useEffect, useMemo } from "react"
-
+// import { activityReducer, initialState } from "./reducers/activity-reducer"
+import { /* useReducer, */ useEffect, useMemo } from "react"
+/** @jsxImportSource react */
+import { useCalories } from "./helpers/useCalories"
 
 function App() {
 
-  const [state, dispatch]=useReducer(activityReducer, initialState)
-   
+  // const [state, dispatch]=useReducer(activityReducer, initialState)
+   const {state, dispatch}=useCalories()
 
   const canRestartApp=()=>useMemo(()=>state.activities.length, [state.activities])
 
@@ -28,14 +29,14 @@ function App() {
       </header>
       <section className="bg-[#da627d] py-20 px-5">
         <div>
-         <Form dispatch={dispatch} state={state} />
+         <Form/>
         </div>
       </section>
       <section className="bg-[#a53860] p-10 mx-auto">
-      <TotalsCalories activities={state.activities}/>
+      <TotalsCalories/>
       </section>
       <section className="bg-[#ffa5ab] p-10 mx-auto max-w-4xl">
-        <ActivityList activities={state.activities} dispatch={dispatch}/>
+        <ActivityList/>
       </section>
     </>
   )

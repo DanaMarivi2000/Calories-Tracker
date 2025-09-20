@@ -1,9 +1,13 @@
 import type{ Totals } from "../types"
 import { useMemo } from "react"
-const TotalsCalories = ({activities}:Totals) => {
+import {useCalories} from "../helpers/useCalories"
 
-  const consumedCalories=useMemo(()=>activities.reduce((total, activity)=>activity.category===1?total+activity.calories:total,0),[activities])
-  const burnedCalories=useMemo(()=>activities.reduce((total, activity)=>activity.category===2?total+activity.calories:total,0),[activities])
+const TotalsCalories = () => {
+
+  const {state}=useCalories()
+
+  const consumedCalories=useMemo(()=>state.activities.reduce((total, activity)=>activity.category===1?total+activity.calories:total,0),[state.activities])
+  const burnedCalories=useMemo(()=>state.activities.reduce((total, activity)=>activity.category===2?total+activity.calories:total,0),[state.activities])
   const totalCalories=useMemo(()=>consumedCalories-burnedCalories,[consumedCalories, burnedCalories])
 
 

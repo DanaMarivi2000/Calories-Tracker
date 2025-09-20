@@ -3,25 +3,29 @@ import { categories } from '../db'
 import { useMemo} from 'react'
 import type {Dispatch} from 'react'
 import {PencilSquareIcon, TrashIcon} from '@heroicons/react/24/outline'
+import {useCalories} from "../helpers/useCalories"
 
 
 
 
 
+// type ActivityListProps={
+//     activities:ActivityState["activities"],
+//     dispatch:Dispatch<ActivityActions>
+// }
 
-type ActivityListProps={
-    activities:ActivityState["activities"],
-    dispatch:Dispatch<ActivityActions>
-}
 
-const ActivityList = ({activities, dispatch}:ActivityListProps ) => {
+
+const ActivityList = () => {
+
+  const {state, dispatch}=useCalories()
 
   const categoryName=useMemo(()=>(categoria:ActivityCategory["id"])=>categories.map(category=>category.id===categoria?category.name:"")
-  ,[activities])
+  ,[state.activities])
 
   return (
     <>
-    {activities.length?activities.map(activity=>(
+    {state.activities.length?state.activities.map(activity=>(
           <div key={activity.id} className='px-5 py-10 bg-white mt-5 flex justify-between'>
             <div className="space-y-2 relative">
               <p className={`absolute -top-8 -left-8 px-10 py-2 text-white uppercase font-bold ${activity.category===1?'bg-[#da627d]':'bg-[#a53860]'}`}>{categoryName(+activity.category)}</p>
